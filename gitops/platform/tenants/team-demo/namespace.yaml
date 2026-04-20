@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: team-demo
+  labels:
+    platform.cisco.com/tenant: team-demo
+    platform.cisco.com/tier: workload
+    pod-security.kubernetes.io/enforce: restricted

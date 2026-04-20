@@ -1,0 +1,17 @@
+# Copy as kustomization.yaml under gitops/platform/tenants/<team-name>/
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: team-CHANGE_ME
+
+resources:
+  - namespace.yaml
+  - resourcequota.yaml
+  - limitrange.yaml
+  - idp-developer-clusterrole.yaml
+  - rbac-developer-binding.yaml
+
+labels:
+  - pairs:
+      platform.cisco.com/tenant: team-CHANGE_ME
+    includeSelectors: false

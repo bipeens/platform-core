@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: idp-bootstrap-workloads-stage
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  project: idp-applications
+  source:
+    repoURL: PLACEHOLDER_REPOURL
+    targetRevision: PLACEHOLDER_REVISION
+    path: gitops/workloads/environments/stage/manifests
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: workloads-stage
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

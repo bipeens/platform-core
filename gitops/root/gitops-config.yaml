@@ -1,0 +1,9 @@
+# Monorepo coordinates injected into Git-sourced Argo CD Applications (see kustomization replacements).
+# Align with Terraform variables gitops_repository_url and gitops_target_revision.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gitops-config
+data:
+  repoURL: "https://github.com/CHANGE_ME_ORG/eks-platform.git"
+  revision: "main"

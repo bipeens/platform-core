@@ -1,0 +1,6 @@
+# Optional: use this file for local overrides (copy to terraform.tfvars).
+# Primary tunables live in platform.auto.tfvars (loaded automatically from this directory).
+
+# Example overrides:
+# region       = "us-west-2"
+# cluster_name = "bs-eks-platform-01"

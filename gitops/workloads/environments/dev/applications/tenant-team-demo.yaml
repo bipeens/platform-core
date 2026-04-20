@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: idp-workloads-dev-team-demo
+spec:
+  project: idp-applications
+  source:
+    repoURL: PLACEHOLDER_REPOURL
+    targetRevision: PLACEHOLDER_REVISION
+    path: gitops/platform/tenants/team-demo
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: team-demo
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

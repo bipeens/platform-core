@@ -1,0 +1,23 @@
+# App-of-Apps: platform Helm stack (Istio, etc.) rendered as child Applications.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: idp-bootstrap-platform
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  project: idp-gitops
+  source:
+    repoURL: PLACEHOLDER_REPOURL
+    targetRevision: PLACEHOLDER_REVISION
+    path: gitops/platform/shared
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

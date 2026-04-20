@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: team-demo
+
+resources:
+  - namespace.yaml
+  - resourcequota.yaml
+  - limitrange.yaml
+  - idp-developer-clusterrole.yaml
+  - rbac-developer-binding.yaml
+  - workload/demo-deployment.yaml
+  - workload/demo-service.yaml
+
+labels:
+  - pairs:
+      platform.cisco.com/tenant: team-demo
+    includeSelectors: false

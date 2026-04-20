@@ -1,0 +1,14 @@
+# Per-tenant aggregate limits (namespace-scoped).
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: team-CHANGE_ME-compute
+  namespace: team-CHANGE_ME
+spec:
+  hard:
+    requests.cpu: "8"
+    requests.memory: 16Gi
+    limits.cpu: "16"
+    limits.memory: 32Gi
+    pods: "40"
+    persistentvolumeclaims: "10"

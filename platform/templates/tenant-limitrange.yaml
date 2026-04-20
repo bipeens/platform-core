@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: team-CHANGE_ME-defaults
+  namespace: team-CHANGE_ME
+spec:
+  limits:
+    - type: Container
+      defaultRequest:
+        cpu: 100m
+        memory: 128Mi
+      default:
+        cpu: 500m
+        memory: 512Mi
+    - type: Pod
+      max:
+        cpu: "4"
+        memory: 8Gi

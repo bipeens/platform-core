@@ -1,0 +1,9 @@
+# Copy to gitops/platform/tenants/<team-name>/namespace.yaml and adjust labels.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: team-CHANGE_ME
+  labels:
+    platform.cisco.com/tenant: team-CHANGE_ME
+    platform.cisco.com/tier: workload
+    pod-security.kubernetes.io/enforce: restricted

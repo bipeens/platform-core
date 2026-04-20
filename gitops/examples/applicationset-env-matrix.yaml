@@ -1,0 +1,40 @@
+# Optional: ApplicationSet pattern for multi-environment Applications (not wired into root kustomization).
+# Requires Argo CD ApplicationSet controller (enabled in terraform/argocd.tf helm values).
+# Replace REPO_URL and TARGET_REVISION before use. Do not enable alongside the matching bootstrap/*.yaml
+# Applications or you will duplicate sync targets. For stage/prod, mirror bootstrap destination + path logic
+# (see application-bootstrap-workloads-stage.yaml) instead of a single template destination.
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: idp-workloads-by-env
+  namespace: argocd
+spec:
+  goTemplate: true
+  generators:
+    - list:
+        elements:
+          - env: dev
+            path: gitops/workloads/environments/dev
+          - env: stage
+            path: gitops/workloads/environments/stage
+          - env: prod
+            path: gitops/workloads/environments/prod
+  template:
+    metadata:
+      name: "idp-bootstrap-workloads-{{.env}}"
+    spec:
+      project: idp-gitops
+      source:
+        repoURL: REPO_URL
+        targetRevision: TARGET_REVISION
+        path: "{{.path}}"
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: argocd
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true
